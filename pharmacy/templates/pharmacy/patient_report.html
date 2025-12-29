@@ -1,0 +1,46 @@
+{% extends 'pharmacy/base.html' %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">Patient-wise Billing Report</h2>
+
+<form method="POST" class="row g-3 mb-4 justify-content-center">
+    {% csrf_token %}
+    <div class="col-md-5">
+        <select name="patient" class="form-select" required>
+            <option value="">-- Select Patient --</option>
+            {% for p in patients %}
+            <option value="{{ p.id }}">{{ p.name }} (Dr. {{ p.doctor_name }})</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">View</button>
+    </div>
+</form>
+
+{% if bills %}
+<table class="table table-bordered table-hover text-center">
+    <thead class="table-dark">
+        <tr>
+            <th>Bill ID</th>
+            <th>Date</th>
+            <th>Total Amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for bill in bills %}
+        <tr>
+            <td>{{ bill.id }}</td>
+            <td>{{ bill.bill_date }}</td>
+            <td>₹ {{ bill.total_amount }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h4 class="text-end">Total Amount Spent: ₹ {{ total_amount }}</h4>
+{% endif %}
+
+{% endblock %}

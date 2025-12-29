@@ -1,0 +1,61 @@
+{% extends 'pharmacy/base.html' %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">Expiry Report</h2>
+
+<h4 class="text-danger">Expired Medicines</h4>
+
+<table class="table table-bordered table-hover text-center mb-5">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Stock</th>
+            <th>Expiry Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for med in expired_medicines %}
+        <tr>
+            <td>{{ med.name }}</td>
+            <td>{{ med.stock }}</td>
+            <td>{{ med.expiry_date }}</td>
+            <td><span class="badge bg-danger">Expired</span></td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No expired medicines</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h4 class="text-warning">Near Expiry (Next 30 Days)</h4>
+
+<table class="table table-bordered table-hover text-center">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Stock</th>
+            <th>Expiry Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for med in near_expiry_medicines %}
+        <tr>
+            <td>{{ med.name }}</td>
+            <td>{{ med.stock }}</td>
+            <td>{{ med.expiry_date }}</td>
+            <td><span class="badge bg-warning text-dark">Near Expiry</span></td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No near-expiry medicines</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

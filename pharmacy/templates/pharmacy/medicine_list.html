@@ -1,0 +1,54 @@
+{% extends 'pharmacy/base.html' %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">Medicine List</h2>
+
+<table class="table table-bordered table-hover text-center">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Stock</th>
+            <th>Price</th>
+            <th>Expiry Date</th>
+            <th>Stock Status</th>
+            <th>Expiry Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for med in medicines %}
+        <tr>
+            <td>{{ med.name }}</td>
+            <td>{{ med.stock }}</td>
+            <td>₹ {{ med.price }}</td>
+            <td>{{ med.expiry_date }}</td>
+
+            <td>
+                {% if med.stock == 0 %}
+                    <span class="badge bg-danger">Out of Stock</span>
+                {% elif med.stock <= 10 %}
+                    <span class="badge bg-warning text-dark">Low Stock</span>
+                {% else %}
+                    <span class="badge bg-success">Available</span>
+                {% endif %}
+            </td>
+
+            <td>
+                {% if med.expiry_status == "Expired" %}
+                    <span class="badge bg-danger">Expired</span>
+                {% elif med.expiry_status == "Near Expiry" %}
+                    <span class="badge bg-warning text-dark">Near Expiry</span>
+                {% else %}
+                    <span class="badge bg-success">Safe</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="text-muted">No medicines available</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

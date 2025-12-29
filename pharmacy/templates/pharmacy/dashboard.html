@@ -1,0 +1,50 @@
+{% extends 'pharmacy/base.html' %}
+
+{% block content %}
+
+<div class="text-center mb-4">
+    <h2>Medicine Inventory Dashboard</h2>
+    <p class="text-muted">Overview of Inventory Status</p>
+</div>
+
+<div class="row text-center">
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow border-primary">
+            <div class="card-body">
+                <h5>Total Medicines</h5>
+                <h3 class="text-primary">{{ total_medicines }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow border-danger">
+            <div class="card-body">
+                <h5>Expired</h5>
+                <h3 class="text-danger">{{ expired }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow border-warning">
+            <div class="card-body">
+                <h5>Near Expiry</h5>
+                <h3 class="text-warning">{{ near_expiry }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow border-success">
+            <div class="card-body">
+                <h5>Low Stock</h5>
+                <h3 class="text-success">{{ low_stock }}</h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

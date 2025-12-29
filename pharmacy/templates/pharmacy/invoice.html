@@ -1,0 +1,49 @@
+{% extends 'pharmacy/base.html' %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h3 class="text-center mb-4">Medical Bill Invoice</h3>
+
+    <p><strong>Bill ID:</strong> {{ bill.id }}</p>
+    <p><strong>Date:</strong> {{ bill.bill_date }}</p>
+
+    <hr>
+
+    <p><strong>Patient Name:</strong> {{ bill.patient.name }}</p>
+    <p><strong>Doctor Name:</strong> {{ bill.patient.doctor_name }}</p>
+
+    <hr>
+
+    <table class="table table-bordered text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>Medicine</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.medicine.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹ {{ item.price }}</td>
+                <td>₹ {{ item.subtotal }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h4 class="text-end">Total Amount: ₹ {{ bill.total_amount }}</h4>
+
+    <div class="text-center mt-4">
+        <button onclick="window.print()" class="btn btn-primary">Print Invoice</button>
+        <a href="/" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+
+</div>
+
+{% endblock %}
